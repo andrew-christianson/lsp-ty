@@ -51,11 +51,9 @@
 
   (let ((installed (executable-find "ty"))
 		(uv (executable-find "uv"))
-		(args (cons "server" lsp-ty-extra-command-args))
-		)
+		(args (cons "server" lsp-ty-extra-command-args)))
 	(cond
-
-	 ((and uv lsp-ty-use-uv) (append (list uv "tool" "run" "ty") args))
+	 ((and uv lsp-ty-use-uv) (append (list uv "tool" "run" "ty@latest") args))
 	 ((and installed) (append (list installed) args))
 	 (t (error "can't start ty")))))
 
